@@ -1,0 +1,26 @@
+# ide configuration files
+.vscode/
+.settings/
+.cproject
+.project
+*.launch
+.ccsproject
+
+# build outputs
+Debug/
+Release/
+*.o
+*.out
+*.hex
+*.elf
+*.map
+*.d
+
+# system files
+.DS_Store
+Thumbs.db
+
+# backup files
+*~
+*.bak
+*.swp
