@@ -1,54 +1,58 @@
-# MSP430-Arduino UART Bridge
+<div align="center">
 
-Serial communication system between MSP430FR6047 and Arduino Nano. The MSP430 uses a state machine to process commands received via UART and sends responses back through the Arduino.
+# 🔗 MSP430-Arduino UART Bridge
 
-## Hardware Setup
+[![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black)](https://en.wikipedia.org/wiki/C_(programming_language))
+[![Arduino](https://img.shields.io/badge/Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white)](https://arduino.cc)
+[![TI](https://img.shields.io/badge/TI_MSP430-CC0000?style=for-the-badge&logo=ti&logoColor=white)](https://www.ti.com/microcontrollers-mcus-processors/msp430-microcontrollers/overview.html)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-**Required components:**
-- MSP430FR6047 LaunchPad
-- Arduino Nano
-- 3 jumper wires
+**Serial communication bridge between MSP430 and Arduino with command state machine.**
 
-**Wiring:**
+*UART bridge • State machine • PC-to-MCU gateway*
+
+</div>
+
+---
+
+## 📋 Overview
+
+A serial communication system where Arduino acts as a bridge between your PC and an MSP430FR6047. The MSP430 processes commands using a state machine and sends responses back through Arduino.
+
+---
+
+## 🏗️ System Architecture
+
 ```
-MSP430FR6047          Arduino Nano
-------------          ------------
-P2.0 (TX)      -->    Pin 2 (RX)
-P2.1 (RX)      <--    Pin 3 (TX)
-GND            ---    GND
+┌────────────┐      ┌─────────────┐      ┌──────────────┐
+│     PC     │ USB  │   Arduino   │ UART │  MSP430FR6047 │
+│  (Serial   │◄────►│    Nano     │◄────►│  (State      │
+│  Monitor)  │      │  (Bridge)   │      │   Machine)   │
+└────────────┘      └─────────────┘      └──────────────┘
 ```
 
-Make sure both boards share a common ground. The Arduino acts as a bridge between your PC and the MSP430.
+---
 
-## How It Works
+## 🔌 Wiring
 
-The Arduino receives commands from the serial monitor and forwards them to the MSP430. The MSP430 processes these commands using a state machine and sends back responses that the Arduino displays.
+| MSP430FR6047 | Signal | Arduino Nano |
+|:------------:|:------:|:------------:|
+| **P2.0** | TX → | **Pin 2** (RX) |
+| **P2.1** | RX ← | **Pin 3** (TX) |
+| **GND** | — | **GND** |
 
-**Available commands:**
-- `HOLA` - greeting message
-- `LED` - led status confirmation
-- `TEMP` - temperature reading (returns 25C)
+---
 
-## Installation
+## 📡 Commands
 
-**MSP430 side:**
-1. Open `msp430/main.c` in Code Composer Studio
-2. Build and flash to your MSP430FR6047
+| Command | Response |
+|:-------:|----------|
+| `HOLA` | Greeting message |
+| `LED` | LED status confirmation |
+| `TEMP` | Temperature reading (25°C) |
 
-**Arduino side:**
-1. Open `arduino/bridge.ino` in Arduino IDE
-2. Select Arduino Nano and correct COM port
-3. Upload the sketch
+### Example Session
 
-## Usage
-
-1. Connect both boards as shown in wiring diagram
-2. Power up MSP430 first, then Arduino
-3. Open Arduino Serial Monitor at 9600 baud
-4. Type any command and press enter
-5. Response will appear in the monitor
-
-Example:
 ```
 >>> HOLA
 Hola desde MSP430!
@@ -60,44 +64,44 @@ LED encendido
 TEMP: 25c
 ```
 
-## Implementation Details
+---
 
-**MSP430 state machine:**
-- `EST_IDLE` - waits for complete command
-- `EST_PROCESAR` - validates received command
-- `EST_ENVIAR` - sends response via UART
-- `EST_LIMPIAR` - clears buffers and resets
+## ⚙️ State Machine
 
-**Communication specs:**
-- Baud rate: 9600
-- Data bits: 8
-- Stop bits: 1
-- Parity: None
-- Flow control: None
+| State | Function |
+|-------|----------|
+| `EST_IDLE` | Wait for complete command |
+| `EST_PROCESAR` | Validate received command |
+| `EST_ENVIAR` | Send response via UART |
+| `EST_LIMPIAR` | Clear buffers and reset |
 
-**Notes:**
-- The MSP430 uses hardware UART (EUSCI_A0)
-- Arduino uses SoftwareSerial on pins 2 and 3
-- An 8ms delay is added before transmission to sync with SoftwareSerial
-- Buffer size is 32 bytes for incoming commands
+---
 
-## Troubleshooting
+## 🚀 Quick Start
 
-**Garbled characters:**
-- Check baud rates match on both sides
-- Verify ground connection
-- Make sure only one serial monitor is open
+**MSP430:**
+```bash
+# Open msp430/main.c in Code Composer Studio
+# Build and flash to MSP430FR6047
+```
 
-**No response:**
-- Verify TX/RX pins are not swapped
-- Check that MSP430 is powered and programmed
-- Confirm Arduino is on correct COM port
+**Arduino:**
+```bash
+# Open arduino/bridge.ino in Arduino IDE
+# Upload to Arduino Nano
+# Open Serial Monitor @ 9600 baud
+```
 
-**Commands not recognized:**
-- Commands are case sensitive
-- Make sure to press enter after typing
-- Check for extra spaces
+---
 
-## License
+## 📄 License
 
-MIT
+MIT License
+
+---
+
+<div align="center">
+
+[![GitHub](https://img.shields.io/badge/Star_on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/surbalo1/msp430-arduino-uart-bridge)
+
+</div>
